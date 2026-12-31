@@ -90,9 +90,9 @@ try {
         ['data-outbound-links',''], ['data-url-privacy','standard'],
         ['referrerpolicy','no-referrer'], ['src','https://a7s.ai/js/a7s-privacy.js']
       ]);
-      assert.equal(scripts[1].src, 'https://www.googletagmanager.com/gtag/js?id=G-ESY906ZWZ0');
+      assert.equal(scripts[1].src, 'https://www.googletagmanager.com/gtag/js?id=G-X915BY8DZ3');
       assert.deepEqual(calls.map(c => c[0]), ['js','config']);
-      assert.equal(calls[1][1], 'G-ESY906ZWZ0');
+      assert.equal(calls[1][1], 'G-X915BY8DZ3');
       assert.equal(calls[1][2].page_location, href);
       assert.equal(calls[1][2].cookie_domain, 'community.jimmysong.io');
       assert.equal(calls[1][2].allow_google_signals, false);
@@ -112,7 +112,7 @@ try {
       assert.equal(run(code, href, '', {}, {frame:true}).scripts.length, 0);
       for (const privacy of [{doNotTrack:'1'}, {globalPrivacyControl:true}])
         assert.equal(run(code, href, '', privacy).scripts.length, 0);
-      for (const existing of [{gtag(){}}, {google_tag_manager:{}}, {'ga-disable-G-ESY906ZWZ0':true}])
+      for (const existing of [{gtag(){}}, {google_tag_manager:{}}, {'ga-disable-G-X915BY8DZ3':true}])
         assert.equal(run(code, href, '', {}, existing).scripts.length, 1);
     }
     assert.equal(count, publicPaths.length);
