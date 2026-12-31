@@ -1,0 +1,6 @@
+# 生产构建的搜索与订阅配置。
+disableKinds: [taxonomy, term]
+outputs:
+  home: [HTML, RSS, LLMS]
+params:
+  discovery: true

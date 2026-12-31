@@ -1,0 +1,7 @@
+{{ range .RegularPages.ByWeight }}
+<a class="row" href="{{ .RelPermalink }}"><div>
+{{ if eq .Section "fields" }}<small class="projectLabel">{{ partial "project-logo.html" . }}{{ index hugo.Data.theme_status .Params.status }} · {{ .Params.community_label | default "兴趣交流" }}</small>{{ end }}
+<h2>{{ .Title }}</h2><p>{{ .Description }}</p>
+{{ if and (eq .Params.status "active") .Params.question }}<p>正在讨论 · {{ .Params.question }}</p>{{ end }}</div>{{ partial "icon.html" "arrow" }}</a>
+{{ else }}<p>暂时没有公开内容，欢迎<a class="textlink" href="/join/">提个问题</a>。</p>
+{{ end }}

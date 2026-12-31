@@ -1,0 +1,16 @@
+{{- $characters := hugo.Data.mascots -}}
+{{- if $characters.enabled -}}
+  {{- $scene := index $characters .pose -}}
+  {{- $file := $scene.file | default (printf "%s-v1.webp" .pose) -}}
+  {{- with resources.Get (path.Join "mascots" $file) -}}
+    {{- $image := . -}}
+    {{- if and $.width (gt .Width $.width) -}}
+      {{- $image = .Resize (printf "%dx webp q90" $.width) -}}
+    {{- end -}}
+    <img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}"
+         alt="{{ if not $.decorative }}{{ $scene.alt }}{{ end }}" decoding="async"
+         {{ if $.hero }}fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
+  {{- else -}}
+    {{- errorf "Missing mascot image %s" $file -}}
+  {{- end -}}
+{{- end -}}

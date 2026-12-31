@@ -1,0 +1,16 @@
+{{/* Public contact is always available. No questionnaire target is approved yet. */}}
+{{ $approved := "" }}
+{{ $target := "" }}
+{{ with .questionnaire }}
+  {{ if reflect.IsMap . }}
+    {{ if and (eq .enabled true) $approved (eq .url $approved) (findRE "^https://jimmysong[.]feishu[.]cn/share/base/form/[A-Za-z0-9_-]+$" $approved) }}
+      {{ $target = $approved }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ with $target }}
+<p><a class="textlink" href="{{ . }}" referrerpolicy="no-referrer">填写参与问卷 {{ partial "icon.html" "out" }}</a></p>
+{{ else }}
+<p>公开问卷尚未开放。请通过主站的公开联系页与我聊聊。</p>
+{{ end }}
+<a class="btn" id="join" href="{{ .contact_url }}" referrerpolicy="no-referrer">{{ .contact_label }} {{ partial "icon.html" "out" }}</a>

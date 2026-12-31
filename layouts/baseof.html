@@ -1,0 +1,93 @@
+{{ partial "review.html" . }}
+{{ $c := hugo.Data.community }}
+{{ $url := printf "%s%s" (strings.TrimSuffix "/" $c.url) .RelPermalink }}
+{{ $brand := $c.name }}
+{{ $title := cond .IsHome (printf "%s｜%s" $brand $c.slogan) (printf "%s｜%s" .Title $brand) }}
+{{ $desc := .Description | default $c.description }}
+{{ if eq .Kind "404" }}{{ $title = printf "找不到页面｜%s" $brand }}{{ end }}
+{{ $mark := resources.Get "brand/mark.svg" }}
+{{ $orca := eq .RelPermalink "/fields/orca/" }}
+{{ $card := resources.Get (cond $orca "brand/orca.png" "brand/share.png") }}
+{{ $image := printf "%s%s" (strings.TrimSuffix "/" $c.url) $card.RelPermalink }}
+{{ $author := dict "@type" "Person" "name" $c.founder "url" $c.founder_url }}
+{{ $discover := and (partial "discover.html" .) (ne .Kind "404") (ne .RelPermalink "/join/") (or (ne .Section "fields") .IsSection .Params.indexable) }}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+{{ partial "theme-color.html" . }}
+<meta name="referrer" content="strict-origin-when-cross-origin">
+{{ if not $discover }}<meta name="robots" content="noindex,nofollow,noarchive">{{ end }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ $c.founder }}">
+<link rel="canonical" href="{{ $url }}">
+{{ if $discover }}<link rel="alternate" type="application/rss+xml" title="{{ $brand }}" href="{{ $c.url }}index.xml">{{ end }}
+<meta property="og:url" content="{{ $url }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:site_name" content="{{ $brand }}">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{ $image }}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ $brand }} · {{ if $orca }}{{ .Title }}{{ else }}{{ $c.slogan }}{{ end }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $image }}">
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" (cond .IsHome "WebSite" "WebPage") "name" (cond .IsHome $brand $title) "headline" $title "description" $desc "url" $url "image" $image "inLanguage" "zh-CN" "author" $author | jsonify | safeJS }}</script>
+{{ $tokens := resources.Get "tokens.css" | resources.ExecuteAsTemplate "colors.css" hugo.Data.colors }}
+{{ $css := slice $tokens (resources.Get "site.css") | resources.Concat "site-bundle.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ range slice 16 32 }}<link rel="icon" href="{{ (resources.Get (printf "brand/%d.png" .)).RelPermalink }}" sizes="{{ . }}x{{ . }}">{{ end }}
+<link rel="icon" href="{{ $mark.RelPermalink }}" data-scheme="light" media="(prefers-color-scheme:light)" type="image/svg+xml">
+<link rel="icon" href="{{ (resources.Get "brand/mark-dark.svg").RelPermalink }}" data-scheme="dark" media="(prefers-color-scheme:dark)" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ (resources.Get "brand/180.png").RelPermalink }}">
+<script>try{const t=localStorage.getItem('mland-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
+<script defer src="{{ (resources.Get "navigation.js" | minify | fingerprint).RelPermalink }}"></script>
+{{ if and hugo.IsProduction (not hugo.IsServer) site.Params.analytics (not .Draft) (not (where site.Pages "Draft" true)) }}
+  {{ partial "analytics.html" . }}
+{{ end }}
+</head>
+<body{{ if .Draft }} data-draft="true"{{ end }}>
+<a class="skip" href="#main">跳至正文</a>
+<header><div class="wrap bar">
+<a class="word" href="/" aria-label="{{ $brand }}首页">
+{{ range slice "light" "dark" }}<img class="sign {{ . }}" width="38" height="38" alt="" src="{{ (resources.Get (cond (eq . "light") "brand/mark.svg" "brand/mark-dark.svg")).RelPermalink }}">{{ end }}
+<span>{{ $brand }}</span></a>
+<nav id="links" aria-label="主导航">
+{{ range $key := $c.navigation }}
+  {{ if eq $key "knowledge" }}
+    {{ with $c.knowledge_url }}<a href="/about/#knowledge">{{ partial "icon.html" "notes" }}{{ $c.knowledge_label }}</a>{{ end }}
+  {{ else }}
+    {{ with site.GetPage (printf "/%s" $key) }}
+      <a href="{{ .RelPermalink }}" {{ if eq . $ }}aria-current="page"{{ end }}>{{ partial "icon.html" $key }}{{ .Title }}</a>
+    {{ end }}
+  {{ end }}
+{{ end }}
+<a class="repository" href="{{ $c.repository_url }}" referrerpolicy="no-referrer" aria-label="在 GitHub 查看半亩方塘源码" title="GitHub">
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+  <span>GitHub</span>
+</a>
+</nav>
+<div class="tools">
+<button id="theme" hidden aria-label="主题跟随系统">{{ range slice "system" "sun" "moon" }}<span data-icon="{{ . }}">{{ partial "icon.html" . }}</span>{{ end }}</button>
+<button id="menu" hidden aria-label="打开菜单" aria-expanded="false" aria-controls="links">{{ partial "icon.html" "menu" }}{{ partial "icon.html" "close" }}</button>
+</div></div></header>
+<main id="main" tabindex="-1">{{ if not .IsHome }}<article class="wrap">{{ end }}
+{{ block "main" . }}{{ end }}
+{{ if not .IsHome }}</article>{{ end }}</main>
+<footer><div class="wrap">
+ <div class="closing"><div><strong>{{ $brand }}</strong><p>{{ $c.slogan }}</p></div>
+ {{ with $c.knowledge_url }}
+ <div class="far">{{ if eq $.RelPermalink "/about/" }}<a class="textlink" href="#knowledge">{{ $c.knowledge_label }}</a>
+ {{ else }}<a class="textlink" referrerpolicy="no-referrer" href="{{ . }}">{{ $c.knowledge_label }} {{ partial "icon.html" "out" }}</a>
+ {{ if not $.IsHome }}<small>{{ $c.knowledge_note }}</small>{{ end }}{{ end }}</div>
+ {{ end }}
+ <div class="far"><a class="textlink" href="{{ $c.home_url }}">{{ $c.host }}主站 {{ partial "icon.html" "out" }}</a><a class="textlink" href="/about/">关于{{ $c.name }}</a></div></div>
+ <div class="legal"><span>© {{ $c.since }} <a href="{{ $c.founder_url }}">{{ $c.founder }}</a></span><span class="unbroken">{{ $c.copyright_notice }}</span></div>
+</div></footer>
+</body></html>

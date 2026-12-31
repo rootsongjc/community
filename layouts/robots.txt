@@ -1,0 +1,8 @@
+User-agent: *
+{{ if partial "discover.html" . -}}
+Disallow: /join/
+Disallow: /stickers/
+Sitemap: {{ hugo.Data.community.url }}sitemap.xml
+{{ else -}}
+Disallow: /
+{{ end }}

@@ -1,0 +1,15 @@
+<section id="practice" tabindex="-1" aria-labelledby="practice-title">
+<div class="practice-intro"><div>
+<span class="kicker">{{ .Title }}　/　自愿练习</span>
+<h2 id="practice-title">{{ .Params.exercise_title | default "动手试一试" }}</h2>
+<p>这份自查随时可以停下。勾选只在当前页有效，不会上传。</p>
+</div>{{ if eq .RelPermalink "/fields/orca/" }}
+<div class="handoff" role="img" aria-label="桔桔在笔记本电脑前交接项目，嘎嘎在一旁思考下一步。">
+{{ partial "mascot.html" (dict "pose" "juju-work" "decorative" true "width" 360) }}
+{{ partial "mascot.html" (dict "pose" "gaga-think" "decorative" true "width" 200) }}
+</div>{{ end }}</div>
+{{ range $i, $step := .Params.exercise }}
+<label><input type="checkbox" autocomplete="off"><span><b>{{ add $i 1 }}　{{ .title }}</b><br>{{ .hint }}</span></label>
+{{ end }}
+<output aria-live="polite"></output>
+</section>

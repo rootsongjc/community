@@ -1,0 +1,51 @@
+{{/* 仅限逐页审过的公开路径。新页面、参与、联系、别名和错误页默认排除。 */}}
+{{ $public := slice "/" "/fields/" "/fields/orca/" "/notes/" "/harvest/" "/harvest/hami/" "/harvest/istio/" "/harvest/kubernetes/" }}
+{{ if and (in $public .RelPermalink) (ne .Kind "404") (eq site.BaseURL "https://community.jimmysong.io/") }}
+<script>
+(() => {
+  const canonical = {{ .Permalink }};
+  if (location.href !== canonical || window.top !== window ||
+      navigator.globalPrivacyControl || navigator.doNotTrack === "1" ||
+      window.doNotTrack === "1" || window.mlandAnalyticsLoaded) return;
+  if (document.referrer) {
+    const from = new URL(document.referrer);
+    if (from.href !== from.origin + from.pathname ||
+        !(from.pathname === "/" || (from.origin === location.origin &&
+          {{ $public }}.includes(from.pathname)))) return;
+  }
+  window.mlandAnalyticsLoaded = true;
+
+  {{ if site.Params.analytics.a7s }}
+  const a7s = document.createElement("script");
+  a7s.setAttribute("defer", "");
+  a7s.setAttribute("data-site", "s_bc8on9zc");
+  a7s.setAttribute("data-scroll-depth", "");
+  a7s.setAttribute("data-outbound-links", "");
+  a7s.setAttribute("data-url-privacy", "standard");
+  a7s.setAttribute("referrerpolicy", "no-referrer");
+  a7s.setAttribute("src", "https://a7s.ai/js/a7s-privacy.js");
+  document.head.appendChild(a7s);
+  {{ end }}
+
+  {{ with site.Params.analytics.ga4 }}
+  const id = {{ . }};
+  if (window.gtag || window.google_tag_manager || window["ga-disable-" + id]) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", id, {
+    page_location: canonical,
+    page_referrer: "",
+    cookie_domain: "community.jimmysong.io",
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  const ga = document.createElement("script");
+  ga.async = true;
+  ga.referrerPolicy = "no-referrer";
+  ga.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+  document.head.appendChild(ga);
+  {{ end }}
+})();
+</script>
+{{ end }}

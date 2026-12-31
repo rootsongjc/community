@@ -1,0 +1,1 @@
+{{- with index hugo.Data.icons . -}}<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="{{ . }}"/></svg>{{- else -}}{{ errorf "Missing icon %s" . }}{{- end -}}

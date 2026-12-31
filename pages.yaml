@@ -1,0 +1,5 @@
+# 仅在获准的 Pages 正式构建中叠加。预览、私审、离线均不加载。
+params:
+  analytics:
+    a7s: true
+    ga4: G-ESY906ZWZ0

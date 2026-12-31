@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{ $c := hugo.Data.community }}
+{{ $isField := eq .Section "fields" }}
+<a class="back" href="/">返回首页</a>
+{{ if in (slice "fields" "harvest") .Section }}
+<a class="back" href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>
+{{ $r := .Params.relationship }}
+{{ if not (in (slice "none" "employed" "supported" "paid") $r.type) }}{{ errorf "Invalid relationship in %s" .Path }}{{ end }}
+{{ if ne $r.type "none" }}
+  {{ if not (strings.TrimSpace ($r.disclosure | default "")) }}{{ errorf "Missing disclosure in %s" .Path }}{{ end }}
+  <p class="disclosure">合作说明 · {{ $r.disclosure }}</p>
+{{ end }}
+{{ end }}
+{{ if $isField }}
+{{ with index hugo.Data.theme_status .Params.status }}<div class="projectLabel">{{ partial "project-logo.html" $ }}{{ $.Params.community_label | default $.Title }} · {{ . }}</div>
+{{ else }}{{ errorf "Invalid status in %s" .Path }}{{ end }}
+{{ end }}
+<h1>{{ if eq .RelPermalink "/about/" }}关于{{ $c.name }}{{ else }}{{ .Title }}{{ end }}</h1>
+{{ if eq .RelPermalink "/about/" }}
+<p class="deck">我是<a href="{{ $c.founder_url }}">{{ $c.founder }}</a>，写技术文章，也喜欢和朋友一起动手试。</p>
+{{ else }}<p class="deck">{{ .Description }}{{ if .Params.exercise }} <a href="#practice">跳至三步自查</a>{{ end }}</p>{{ end }}
+{{ if and $isField .Params.question }}
+<h2 id="discussion" tabindex="-1">{{ .Params.question }}</h2>
+{{ end }}
+<div class="prose">{{ .Content }}</div>
+{{ range .Params.partners }}<section><h2>{{ .name }}</h2><p>合作说明 · {{ .disclosure }}</p></section>{{ end }}
+{{ with .Params.exercise }}{{ partial "exercise.html" $ }}{{ end }}
+<div id="works">
+{{ if .Params.notes }}{{ with site.GetPage "/notes" }}<h2><a href="{{ .RelPermalink }}">{{ .Title }} · {{ $c.host }}原创</a></h2>
+{{ partial "sources.html" (dict "page" . "compact" false) }}{{ end }}
+{{ else }}{{ partial "sources.html" (dict "page" . "compact" false) }}{{ end }}
+</div>
+{{ if eq .RelPermalink "/about/" }}{{ partial "about.html" . }}
+{{ else if eq .RelPermalink "/join/" }}{{ partial "participation.html" $c }}
+{{ else if $isField }}
+{{ with $c.knowledge_url }}<p><a href="/about/#knowledge">{{ $c.knowledge_label }}与阅读权限</a></p>{{ end }}
+{{ if eq .Params.status "active" }}<a class="textlink" id="join" href="/join/">参与讨论或提议共写 {{ partial "icon.html" "arrow" }}</a>{{ end }}
+{{ else }}<a class="textlink" id="join" href="{{ $c.contact_url }}">向几米宋提交更正 {{ partial "icon.html" "out" }}</a>{{ end }}
+{{ end }}

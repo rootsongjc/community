@@ -1,0 +1,11 @@
+{{ $links := .page.Params.links }}
+{{ if and .compact $links }}{{ $links = first 3 $links }}{{ end }}
+{{ if $links }}<div class="rows">
+{{ range $links }}
+  {{ if not (in hugo.Data.reading .url) }}{{ errorf "Review source %s" .url }}{{ end }}
+  <a class="row {{ if .published }}note{{ end }}" href="{{ .url }}">
+    {{ with .published }}<time datetime="{{ . }}">{{ time.Format (cond $.compact "01.02" "2006.01.02") . }}</time>{{ end }}
+    <div><h3>{{ .label }}</h3>{{ if not $.compact }}<p>{{ .note }}</p>{{ end }}</div>{{ partial "icon.html" "out" }}
+  </a>
+{{ end }}
+</div>{{ end }}

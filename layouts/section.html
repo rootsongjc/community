@@ -1,0 +1,6 @@
+{{ define "main" }}
+<a class="back" href="/">返回首页</a>
+<h1>{{ .Title }}</h1><p class="deck">{{ .Description }}</p>
+{{ partial "entries.html" . }}
+<a class="textlink" href="/join/">{{ if eq .Section "fields" }}提一个新问题{{ else }}提出更正{{ end }} {{ partial "icon.html" "arrow" }}</a>
+{{ end }}

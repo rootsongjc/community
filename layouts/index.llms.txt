@@ -1,0 +1,11 @@
+{{- $c := hugo.Data.community -}}
+{{- with partial "public-pages.html" . -}}
+# {{ $c.name }}
+
+> {{ $c.description }}
+
+## 入口
+
+{{ range . }}{{ if not .IsHome }}- [{{ .Title }}]({{ .Permalink }}) {{ .Description }}
+{{ end }}{{ end }}
+{{- end }}

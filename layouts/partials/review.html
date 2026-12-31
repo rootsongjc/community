@@ -1,0 +1,18 @@
+{{/* Fail a build before release if a page carries a private reference or contact.
+     Do not print rejected values. Review the public text separately from raw sources. */}}
+{{- $c := hugo.Data.community -}}
+{{- if or (ne $c.contact_url "https://jimmysong.io/zh/contact/") (ne $c.founder_url "https://jimmysong.io/zh/about/") (ne $c.home_url "https://jimmysong.io/zh/") (ne $c.url "https://community.jimmysong.io/") -}}
+  {{- errorf "Review public channel configuration" -}}
+{{- end -}}
+{{- if ne $c.repository_url "https://github.com/rootsongjc/community" -}}
+  {{- errorf "Review repository URL" -}}
+{{- end -}}
+{{- with $c.knowledge_url }}
+  {{- if ne . "https://jimmysong.feishu.cn/wiki/WwnWwOvfwiMNv8knCEEc5uVZn5c" }}{{ errorf "Review knowledge URL" }}{{ end }}
+{{- end }}
+{{- $copy := slice $c.name $c.host $c.description $c.founder $c.invitation $c.welcome $c.contact_label $c.knowledge_note $c.knowledge_label $c.slogan $c.copyright_notice -}}
+{{- $raw := delimit (slice .RawContent .Title .Description (jsonify (dict "noHTMLEscape" true) .Params) (jsonify (dict "noHTMLEscape" true) $copy)) "\n" -}}
+{{- $private := `(?i)(<\s*/?\s*cite\b|(?:feishu\.cn|larksuite\.com|weixin\.qq\.com)[/:]|(?:open_id|union_id|tenant_access_token|doc_token|member_id|申请号|成员号|审核人代号|回复渠道|单一联系方式)\s*["']?\s*[:：,=]|[\w.+-]+@[\w.-]+\.[a-z]{2,}|\b1[3-9][0-9]{9}\b)` -}}
+{{- if findRE $private (htmlUnescape $raw) -}}
+  {{- errorf "Private reference or contact in page content. Remove it before publication." -}}
+{{- end -}}

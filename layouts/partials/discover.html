@@ -1,0 +1,1 @@
+{{- return (and site.Params.discovery hugo.IsProduction (not hugo.IsServer) (eq site.BaseURL hugo.Data.community.url) (not (where site.Pages "Draft" true))) -}}

@@ -1,0 +1,11 @@
+enabled: true
+juju:
+  name: 桔桔
+  file: juju-about-sit-v1.webp
+  alt: 桔桔，坐着迎客的橘色虎斑猫。
+  intro: 桔桔亲人，爱迎客，也爱在家里跑酷。谁说了一句「要不试试」，它准是第一个举爪的。
+gaga:
+  name: 嘎嘎
+  file: gaga-about-doorway-v1.webp
+  alt: 嘎嘎，从门框后探看的白猫。
+  intro: 嘎嘎慢热，喜欢躲在门后观察。碰上好奇的事，就像追着墙上的光点一样，非得看个究竟。

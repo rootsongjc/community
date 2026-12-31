@@ -1,0 +1,7 @@
+{{- $c := hugo.Data.community -}}
+<rss version="2.0"><channel>
+<title>{{ $c.name }}</title>
+<link>{{ $c.url }}</link><description>{{ $c.description }}</description><language>zh-CN</language>
+{{ range partial "public-pages.html" . }}{{ if and .IsPage (in (slice "fields" "harvest") .Section) }}
+<item><title>{{ .Title }}</title><link>{{ .Permalink }}</link><guid>{{ .Permalink }}</guid><description>{{ .Description }}</description></item>
+{{ end }}{{ end }}</channel></rss>

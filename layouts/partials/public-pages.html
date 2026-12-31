@@ -1,0 +1,10 @@
+{{/* Deliberately omit aliases, drafts, join and private operations. */}}
+{{ $pages := slice }}
+{{ if partial "discover.html" . }}
+  {{ range site.Pages.ByWeight }}
+    {{ if and (not .Draft) (or .IsHome (or (eq .Section "harvest") (and (eq .Section "fields") (or .IsSection .Params.indexable))) (in (slice "/notes/" "/about/" "/partners/") .RelPermalink)) }}
+      {{ $pages = $pages | append . }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return $pages }}

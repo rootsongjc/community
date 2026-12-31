@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  {{ partial "theme-color.html" . }}
+  <title>{{ .Page.Title }}｜{{ hugo.Data.community.name }}</title>
+  <link rel="canonical" href="{{ strings.TrimSuffix "/" hugo.Data.community.url }}{{ .Page.RelPermalink }}">
+  <meta http-equiv="refresh" content="0; url={{ .Page.RelPermalink }}">
+</head>
+<body><p class="wrap block"><a href="{{ .Page.RelPermalink }}">打开 {{ .Page.Title }}</a></p></body>
+</html>

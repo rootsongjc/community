@@ -1,0 +1,58 @@
+{{ define "main" }}
+{{ $c := hugo.Data.community }}
+{{ $fields := (site.GetPage "/fields").RegularPages.ByWeight }}
+{{ $active := where $fields "Params.status" "active" }}
+{{ $chosen := where $active "Params.featured" true }}
+{{ $feature := first 1 ($chosen | default $active) }}
+<section class="hero wrap">
+  <div class="intro" id="about">
+    <h1 class="motto">{{ range findRE "[^，。]+[，。]" $c.slogan }}<span>{{ . }}</span>{{ end }}</h1>
+    <div class="guide">
+      {{ $intro := index (split $c.description "。") 0 }}
+      {{ $byline := split $intro $c.host }}
+      {{ if ne (len $byline) 2 }}{{ errorf "Mention the host once in the opening sentence" }}{{ end }}
+      <p class="lead"><span>{{ index $byline 0 }}<a href="{{ $c.founder_url }}">{{ $c.host }}</a>{{ index $byline 1 }}。</span>{{ strings.TrimPrefix (printf "%s。" $intro) $c.description }}</p>
+      <div class="actions"><a class="btn" href="/join/">加入我们 {{ partial "icon.html" "arrow" }}</a>
+      <a class="textlink" href="/fields/">探索试验田</a></div>
+    </div>
+  </div>
+  <div id="themes">
+  {{ range $feature }}
+    <a class="feature" href="{{ .RelPermalink }}">
+      {{ $visual := .Params.visual | default "water" }}
+      {{ if not (in (slice "water" "mark-dark") $visual) }}{{ errorf "Unreviewed visual in %s" .Path }}{{ end }}
+      <div class="cover {{ $visual }}"><img alt="" src="{{ (resources.Get (printf "brand/%s.svg" $visual)).RelPermalink }}" width="560" height="280"></div>
+      <div class="featureText"><span class="projectLabel">{{ partial "project-logo.html" . }}试验田　/　{{ index hugo.Data.theme_status .Params.status }}</span>
+      <h2>{{ .Title }}</h2>
+      <div class="footline">{{ .Params.community_label | default .Title }} {{ partial "icon.html" "arrow" }}</div></div>
+    </a>
+    {{ if .Params.question }}
+    <a class="now" href="{{ .RelPermalink }}#discussion"><span>正在讨论</span><strong>{{ .Params.question }}</strong>{{ partial "icon.html" "arrow" }}</a>
+    {{ end }}
+  {{ else }}
+    <p class="empty">暂时没有进行中的试验田。<a class="textlink" href="/join/">带一个新问题来</a></p>
+  {{ end }}
+  {{ if gt (len $fields) (len $feature) }}
+    <div class="other">{{ range $fields }}{{ if not (in $feature .) }}
+    <a class="row" href="{{ .RelPermalink }}">{{ partial "project-logo.html" . }}{{ .Title }} <small>{{ index hugo.Data.theme_status .Params.status }}</small>{{ partial "icon.html" "arrow" }}</a>
+    {{ end }}{{ end }}</div>
+  {{ end }}
+  </div>
+</section>
+<div class="wrap contents">
+{{ with site.GetPage "/notes" }}
+ <section class="index"><div class="indexLabel"><h2>{{ .Title }}</h2><p>{{ $c.host }}原创 · 主站选读</p></div>
+ {{ partial "sources.html" (dict "page" . "compact" true) }}
+ <a class="textlink" href="{{ .RelPermalink }}">阅读笔记导览 {{ partial "icon.html" "arrow" }}</a></section>
+{{ end }}
+{{ with site.GetPage "/harvest" }}
+ <section class="index" id="works"><div class="indexLabel"><h2>{{ .Title }}</h2><p>{{ $c.host }}的写作与开源实践</p></div>
+ {{ range .RegularPages.ByWeight }}
+ <a class="row" href="{{ .RelPermalink }}"><h3>{{ with .Params.links }}{{ (index . 0).label }}{{ else }}{{ .Title }}{{ end }}</h3>{{ partial "icon.html" "arrow" }}</a>
+ {{ end }}
+ <a class="textlink" href="{{ .RelPermalink }}">翻看作品索引 {{ partial "icon.html" "arrow" }}</a></section>
+{{ end }}
+</div>
+<section class="invite wrap" id="how"><div><h2>{{ $c.invitation }}</h2><p>{{ $c.welcome }}{{ with $c.knowledge_url }}<br><a referrerpolicy="no-referrer" href="{{ . }}">{{ $c.knowledge_label }}</a> · {{ $c.knowledge_note }}{{ end }}</p></div>
+<a class="btn" href="/join/" id="join">加入我们 {{ partial "icon.html" "arrow" }}</a></section>
+{{ end }}

@@ -1,0 +1,9 @@
+{{ $partners := where hugo.Data.partners.entries "confirmed" true }}
+{{ if $partners }}
+  {{ range $partners }}
+    {{ if not (and .name (strings.TrimSpace (.disclosure | default ""))) }}
+      {{ errorf "Missing partner name or disclosure" }}
+    {{ end }}
+  {{ end }}
+  {{ .AddPage (dict "kind" "page" "path" "partners" "title" "共建伙伴" "params" (dict "partners" $partners) "description" "列出双方已确认的共建范围与支持方式。") }}
+{{ end }}

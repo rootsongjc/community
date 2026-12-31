@@ -1,0 +1,27 @@
+name: 半亩方塘
+slogan: 引活水，聚同好，见新知。
+host: 几米宋
+founder: 几米宋（Jimmy Song）
+founder_url: https://jimmysong.io/zh/about/
+home_url: https://jimmysong.io/zh/
+url: https://community.jimmysong.io/
+since: 2026
+repository_url: https://github.com/rootsongjc/community
+copyright_notice: 欢迎分享原文链接，转载请先联系作者。
+description: 半亩方塘是几米宋主理的兴趣社区。带着问题来，和塘友一起试。没试成的办法，也值得聊。
+invitation: 你最近在试什么？
+welcome: 可以带来一个卡住的问题，补个例子，或提议共写。只来读读也欢迎。
+contact_url: https://jimmysong.io/zh/contact/
+contact_label: 联系几米宋
+knowledge_label: 方塘知识库
+knowledge_url: https://jimmysong.feishu.cn/wiki/WwnWwOvfwiMNv8knCEEc5uVZn5c
+knowledge_note: 部分内页可能需要登录或受邀，能否查看以页面提示为准。
+questionnaire:
+  enabled: false
+  url: ""
+navigation:
+  - fields
+  - knowledge
+  - partners
+  - about
+  - join

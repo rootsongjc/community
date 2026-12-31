@@ -1,0 +1,40 @@
+{{ $community := hugo.Data.community }}
+{{ $characters := hugo.Data.mascots }}
+{{ with $community.knowledge_url }}
+<section id="knowledge" tabindex="-1">
+  <h2>{{ $community.knowledge_label }}</h2>
+  <p>我们把讨论中能复用的办法、案例和勘误整理在一起，持续更新。从飞书「{{ $community.name }}」首页开始。{{ $community.knowledge_note }}</p>
+  <a class="btn" referrerpolicy="no-referrer" href="{{ . }}">打开{{ $community.knowledge_label }} {{ partial "icon.html" "out" }}</a>
+</section>
+{{ end }}
+{{ if $characters.enabled }}
+<section id="mascots" class="about-section" aria-labelledby="mascot-title">
+  <h2 id="mascot-title">社区吉祥物</h2>
+  <div class="profiles">
+    {{ range slice "juju" "gaga" }}
+      {{ $character := index $characters . }}
+      <div class="profile">
+        {{ partial "mascot.html" (dict "pose" .) }}
+        <div>
+          <h3>{{ $character.name }}</h3>
+          <p>{{ $character.intro }}</p>
+        </div>
+      </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+<div class="copy faq">
+  <section id="contact">
+    <h2>加入微信讨论</h2>
+    <p>在<a href="/join/">参与说明</a>了解邀请方式，或<a href="{{ $community.contact_url }}">联系几米宋</a>，说说你对什么感兴趣。能否加入由几米宋确认。</p>
+  </section>
+  <section id="suggest">
+    <h2>提议主题与共创</h2>
+    <p>想聊新话题？把「我想试什么、现在卡在哪儿」发给<a href="{{ $community.contact_url }}">几米宋</a>。想一起写点东西，可以附上要改的段落或一个案例的梗概。</p>
+  </section>
+  <section id="consent">
+    <h2>讨论、引用与更正</h2>
+    <p>请分享你有权分享的材料。发言默认留在原讨论场合。公开引用前会单独确认文字、发布位置、署名和公开范围。更正或撤下可通过<a href="{{ $community.contact_url }}">公开联系页</a>提出，请附页面和段落。</p>
+  </section>
+</div>

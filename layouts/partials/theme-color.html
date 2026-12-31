@@ -1,0 +1,3 @@
+{{ range $mode := slice "light" "dark" }}
+<meta name="theme-color" content="{{ (index hugo.Data.colors $mode).paper }}" data-scheme="{{ $mode }}" media="(prefers-color-scheme:{{ $mode }})">
+{{ end }}

@@ -1,0 +1,10 @@
+{{- with .Params.logo -}}
+  {{- if ne . "orca" -}}
+    {{- errorf "Unreviewed project logo in %s" $.Path -}}
+  {{- else -}}
+    {{- $logo := resources.Get "projects/orca.png" -}}
+    <img class="projectLogo" src="{{ $logo.RelPermalink }}" width="36" height="36" alt="">
+  {{- end -}}
+{{- else -}}
+  <span class="projectLogo" aria-hidden="true">{{ substr (strings.TrimSpace .Title) 0 1 }}</span>
+{{- end -}}

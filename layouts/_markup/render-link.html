@@ -1,0 +1,8 @@
+{{- $url := .Destination -}}
+{{- if strings.HasPrefix $url "#" -}}
+{{- else if and (strings.HasPrefix $url "/") (not (strings.HasPrefix $url "//")) -}}
+  {{- if not (site.GetPage (index (split $url "#") 0)) }}{{ errorf "Missing internal link in %s" .Page.Path }}{{ end -}}
+{{- else if not (in hugo.Data.reading $url) -}}
+  {{- errorf "Review Markdown link in %s" .Page.Path -}}
+{{- end -}}
+<a href="{{ $url }}">{{ .Text }}</a>
